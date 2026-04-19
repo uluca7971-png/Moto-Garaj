@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOTO GARAJ | Teknik Özellikler</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        body { background-color: #0b0b0b; color: white; font-family: 'Segoe UI', sans-serif; }
+        .navbar { background-color: #1a1a1a !important; border-bottom: 3px solid #e62020; box-shadow: 0 4px 15px rgba(230, 32, 32, 0.3); }
+        
+        /* Ana Sayfa Kartları */
+        .card { background: #1a1a1a; color: white; margin-bottom: 25px; border: 1px solid #333; cursor: pointer; transition: 0.4s; height: 100%; border-radius: 12px; overflow: hidden; }
+        .card:hover { transform: translateY(-10px); border-color: #e62020; box-shadow: 0 10px 20px rgba(230, 32, 32, 0.5); }
+        .card img { height: 200px; width: 100%; object-fit: cover; transition: 0.5s; background-color: #222; }
+        .card-title { color: #e62020; font-weight: bold; text-align: center; font-size: 0.85rem; padding: 10px; margin: 0; }
+        
+        /* Modal - Yeni Tasarım (Görseldeki Stil) */
+        .modal-content { background-color: #12181f; border: 1px solid #2d3436; color: white; border-radius: 15px; }
+        .btn-close { filter: invert(1); }
+        
+        /* Teknik Kutucuklar */
+        .tech-grid-box {
+            background: #1c242d;
+            padding: 12px;
+            border-radius: 8px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .tech-label {
+            color: #2ecc71; /* Görseldeki yeşil tonu */
+            font-size: 0.7rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .tech-val {
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 1.1rem;
+        }
+        .moto-desc {
+            font-size: 1rem;
+            color: #e0e0e0;
+            line-height: 1.6;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #2d3436;
+        }
+        
+        #searchInput { border-radius: 20px; background: #222; border: 1px solid #444; color: white; padding-left: 20px; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-dark sticky-top p-3 mb-5">
+    <div class="container d-flex justify-content-between align-items-center">
+        <h3 class="m-0 fw-bold">MOTO<span class="text-danger">GARAJ</span></h3>
+        <input class="form-control w-50" type="text" id="searchInput" placeholder="Model veya Marka Ara..." onkeyup="aramaYap()">
+    </div>
+</nav>
+
+<div class="container">
+    <div class="row" id="motorListesi">
+        <div class="col-lg-3 col-md-4 col-sm-6 motor-kart">
+            <div class="card" onclick="tanitimAc('Yamaha YZF R7', 'YamahaYZFR7.jpg', 'Modern CP2 motoru ve supersport tasarımı.', '689 cc', '73 hp', '220 km/s', '1.050.000 TL')">
+                <img src="YamahaYZFR7.jpg" class="card-img-top">
+                <h5 class="card-title">YAMAHA YZF R7</h5>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 motor-kart">
+            <div class="card" onclick="tanitimAc('Yamaha YZF R6', 'YamahaYZFR6.jpg', 'Efsanevi 600cc devir makinesi.', '599 cc', '118 hp', '270 km/s', '950.000 TL')">
+                <img src="YamahaYZFR6.jpg" class="card-img-top">
+                <h5 class="card-title">YAMAHA YZF R6</h5>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 motor-kart">
+            <div class="card" onclick="tanitimAc('Yamaha YZF R1M', 'YamahaYZFR1M.jpg', 'Karbon gövde ve yarış tipi süspansiyonlar.', '998 cc', '200 hp', '299 km/s', '2.450.000 TL')">
+                <img src="YamahaYZFR1M.jpg" class="card-img-top">
+                <h5 class="card-title">YAMAHA YZF R1M</h5>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 motor-kart">
+            <div class="card" onclick="tanitimAc('Yamaha R25', 'YamahaR25.jpg', 'Şehir içi ve pist başlangıç motoru.', '249 cc', '35 hp', '175 km/s', '345.000 TL')">
+                <img src="YamahaR25.jpg" class="card-img-top">
+                <h5 class="card-title">YAMAHA R25</h5>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 motor-kart">
+            <div class="card" onclick="tanitimAc('Yamaha R6 V2', 'YamahaR6.jpg', 'Eski nesil hırçın R6 ruhu.', '599 cc', '120 hp', '265 km/s', '880.000 TL')">
+                <img src="YamahaR6.jpg" class="card-img-top">
+                <h5 class="card-title">YAMAHA R6 (V2)</h5>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 motor-kart">
+            <div class="card" onclick="tanitimAc('Yamaha MT-25', 'YamahaMT25toMT03.jpg', 'Şehrin karanlık yüzü.', '249 cc', '35 hp', '170 km/s', '320.000 TL')">
+                <img src="YamahaMT25toMT03.jpg" class="card-img-top">
+                <h5 class="card-title">YAMAHA MT-25</h5>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 motor-kart">
+            <div class="card" onclick="tanitimAc('Yamaha MT-09 SP', 'YamahaMT09SP.jpg', 'Üç silindirli tork canavarı.', '890 cc', '119 hp', '245 km/s', '780.000 TL')">
+                <img src="YamahaMT09SP.jpg" class="card-img-top">
+                <h5 class="card-title">YAMAHA MT-09 SP</h5>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 motor-kart">
+            <div class="card" onclick="tanitimAc('Yamaha MT-07', 'YamahaMT07.jpg', 'Torkun ve dengenin ustası.', '689 cc', '73.4 hp', '215 km/s', '450.000 TL')">
+                <img src="YamahaMT07.jpg" class="card-img-top">
+                <h5 class="card-title">YAMAHA MT-07</h5>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 motor-kart">
+            <div class="card" onclick="tanitimAc('Suzuki GSX-R 1000R', 'SuzukiGSXR1000R.jpg', 'Pist odaklı teknoloji ve güç.', '999 cc', '202 hp', '300 km/s', '1.850.000 TL')">
+                <img src="SuzukiGSXR1000R.jpg" class="card-img-top">
+                <h5 class="card-title">SUZUKI GSX-R 1000R</h5>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 motor-kart">
+            <div class="card" onclick="tanitimAc('Suzuki GSX-R 1000', 'SuzukiGSXR1000.jpg', 'Dayanıklılık ve saf performans.', '999 cc', '199 hp', '299 km/s', '1.600.000 TL')">
+                <img src="SuzukiGSXR1000.jpg" class="card-img-top">
+                <h5 class="card-title">SUZUKI GSX-R 1000</h5>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 motor-kart">
+            <div class="card" onclick="tanitimAc('Suzuki GSX-R 600', 'SuzukiGSXR600.jpg', 'Sınıfının en dengeli sporcusu.', '599 cc', '125 hp', '260 km/s', '750.000 TL')">
+                <img src="SuzukiGSXR600.jpg" class="card-img-top">
+                <h5 class="card-title">SUZUKI GSX-R 600</h5>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 motor-kart">
+            <div class="card" onclick="tanitimAc('Superbusa Lucky Boost', 'SuperbusaLuckyBoost.jpg', 'Turbo beslemeli hız canavarı.', '1340 cc', '370+ hp', '350+ km/s', '5.000.000 TL')">
+                <img src="SuperbusaLuckyBoost.jpg" class="card-img-top">
+                <h5 class="card-title">SUPERBUSA LUCKY BOOST</h5>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 motor-kart">
+            <div class="card" onclick="tanitimAc('H-D Sportster S', 'SportsterS.jpg', 'Amerikan kaslı cruiser ruhu.', '1252 cc', '121 hp', '220 km/s', '1.150.000 TL')">
+                <img src="SportsterS.jpg" class="card-img-top">
+                <h5 class="card-title">H-D SPORTSTER S</h5>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 motor-kart">
+            <div class="card" onclick="tanitimAc('Kawasaki Ninja 250', 'Ninja250.jpg', 'Giriş seviyesi süper sport.', '249 cc', '32 hp', '165 km/s', '280.000 TL')">
+                <img src="Ninja250.jpg" class="card-img-top">
+                <h5 class="card-title">KAWASAKI NINJA 250</h5>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 motor-kart">
+            <div class="card" onclick="tanitimAc('MV Agusta F3 675', 'MVAgustaF3675.jpg', 'Üç silindirli İtalyan sanatı.', '675 cc', '128 hp', '260 km/s', '1.350.000 TL')">
+                <img src="MVAgustaF3675.jpg" class="card-img-top">
+                <h5 class="card-title">MV AGUSTA F3 675</h5>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 motor-kart">
+            <div class="card" onclick="tanitimAc('MV Agusta F4 RC', 'MVAgustaF4RC.jpg', 'Sınırlı üretim yarış versiyonu.', '998 cc', '212 hp', '302 km/s', '4.200.000 TL')">
+                <img src="MVAgustaF4RC.jpg" class="card-img-top">
+                <h5 class="card-title">MV AGUSTA F4 RC</h5>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 motor-kart">
+            <div class="card" onclick="tanitimAc('LiveWire', 'LiveWire.jpg', 'Sessiz güç, anlık tork.', 'Elektrik', '105 hp', '177 km/s', '1.450.000 TL')">
+                <img src="LiveWire.jpg" class="card-img-top">
+                <h5 class="card-title">LIVEWIRE (ELECTRIC)</h5>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 motor-kart">
+            <div class="card" onclick="tanitimAc('KTM 1190 RC8R', 'KTM1190RC8R.jpg', 'Sıradışı tasarım, V2 motor gücü.', '1195 cc', '173 hp', '290 km/s', '1.100.000 TL')">
+                <img src="KTM1190RC8R.jpg" class="card-img-top">
+                <h5 class="card-title">KTM 1190 RC8R</h5>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 motor-kart">
+            <div class="card" onclick="tanitimAc('Kawasaki ZX-10R', 'KawasakiZX10R.jpg', 'WSBK Şampiyonu.', '998 cc', '203 hp', '299 km/s', '1.650.000 TL')">
+                <img src="KawasakiZX10R.jpg" class="card-img-top">
+                <h5 class="card-title">KAWASAKI ZX-10R</h5>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 motor-kart">
+            <div class="card" onclick="tanitimAc('Kawasaki Ninja ZX-6R', 'KawasakiZX6R.jpg', 'Pistin vazgeçilmez 636cc\'liği.', '636 cc', '124 hp', '299 km/s', '1.227.000 TL')">
+                <img src="KawasakiZX6R.jpg" class="card-img-top">
+                <h5 class="card-title">KAWASAKI NINJA ZX-6R</h5>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 motor-kart">
+            <div class="card" onclick="tanitimAc('Kawasaki H2 SX Özel', 'KawasakiNinjaH2SXÖzelyapım.jpg', 'Süperşarjlı uzun yol deneyimi.', '998 cc', '200 hp', '299 km/s', '2.100.000 TL')">
+                <img src="KawasakiNinjaH2SXÖzelyapım.jpg" class="card-img-top">
+                <h5 class="card-title">KAWASAKI H2 SX ÖZEL</h5>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 motor-kart">
+            <div class="card" onclick="tanitimAc('Kawasaki H2 Supercharged', 'KawasakiNinjaH2Supercharged.jpg', 'Aşırı beslemeli güç abidesi.', '998 cc', '231 hp', '300+ km/s', '2.800.000 TL')">
+                <img src="KawasakiNinjaH2Supercharged.jpg" class="card-img-top">
+                <h5 class="card-title">KAWASAKI H2 SUPERCHARGED</h5>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 motor-kart">
+            <div class="card" onclick="tanitimAc('Kawasaki H2 Carbon', 'KawasakiNinjaH2CARBON.jpg', 'Karbon kaporta ve özel teknoloji.', '998 cc', '231 hp', '310 km/s', '3.500.000 TL')">
+                <img src="KawasakiNinjaH2CARBON.jpg" class="card-img-top">
+                <h5 class="card-title">KAWASAKI H2 CARBON</h5>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 motor-kart">
+            <div class="card" onclick="tanitimAc('Kawasaki Ninja H2', 'KawasakiNinjaH2.jpg', 'Dünyanın en hızlılarından biri.', '998 cc', '231 hp', '299 km/s', '2.400.000 TL')">
+                <img src="KawasakiNinjaH2.jpg" class="card-img-top">
+                <h5 class="card-title">KAWASAKI NINJA H2</h5>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 motor-kart">
+            <div class="card" onclick="tanitimAc('Honda CBR 1000RR', 'HondaCBR1000RR.jpg', 'Safkan kontrol ve güç dengesi.', '999 cc', '189 hp', '299 km/s', '1.400.000 TL')">
+                <img src="HondaCBR1000RR.jpg" class="card-img-top">
+                <h5 class="card-title">HONDA CBR 1000RR</h5>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 motor-kart">
+            <div class="card" onclick="tanitimAc('Honda CBR 600RR', 'HondaCBR600RR.jpg', 'Pist sürüşü için mükemmel ergonomi.', '599 cc', '121 hp', '265 km/s', '850.000 TL')">
+                <img src="HondaCBR600RR.jpg" class="card-img-top">
+                <h5 class="card-title">HONDA CBR 600RR</h5>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 motor-kart">
+            <div class="card" onclick="tanitimAc('Honda CBR 250RR', 'HondaCBR250RR.jpg', 'Sınıfının en gelişmiş 250cc motoru.', '250 cc', '41 hp', '180 km/s', '390.000 TL')">
+                <img src="HondaCBR250RR.jpg" class="card-img-top">
+                <h5 class="card-title">HONDA CBR 250RR</h5>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 motor-kart">
+            <div class="card" onclick="tanitimAc('Ducati Superleggera V4', 'DucatiSuperleggeraV4.jpg', 'Dünyanın tek sokak yasal karbon şasili motoru.', '998 cc', '234 hp', '320+ km/s', '6.500.000 TL')">
+                <img src="DucatiSuperleggeraV4.jpg" class="card-img-top">
+                <h5 class="card-title">DUCATI SUPERLEGGERA V4</h5>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 motor-kart">
+            <div class="card" onclick="tanitimAc('Ducati Panigale V4R', 'DucatiPanigaleV4R.jpg', 'Safkan yarış canavarı.', '998 cc', '221 hp', '315 km/s', '3.800.000 TL')">
+                <img src="DucatiPanigaleV4R.jpg" class="card-img-top">
+                <h5 class="card-title">DUCATI PANIGALE V4R</h5>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 motor-kart">
+            <div class="card" onclick="tanitimAc('Ducati 1299 Panigale S', 'Ducati1299PanigaleS.jpg', 'Efsanevi çift silindir torku.', '1285 cc', '205 hp', '300 km/s', '1.950.000 TL')">
+                <img src="Ducati1299PanigaleS.jpg" class="card-img-top">
+                <h5 class="card-title">DUCATI 1299 PANIGALE S</h5>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 motor-kart">
+            <div class="card" onclick="tanitimAc('BMW S 1000 RR', 'BMWS1000RR.jpg', 'Asimetrik tasarımdan mükemmeliyete.', '999 cc', '207 hp', '303 km/s', '1.550.000 TL')">
+                <img src="BMWS1000RR.jpg" class="card-img-top">
+                <h5 class="card-title">BMW S 1000 RR</h5>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 motor-kart">
+            <div class="card" onclick="tanitimAc('BMW M 1000 RR', 'BMWM1000.jpg', 'Yarış için üretildi, yollar için tescillendi.', '999 cc', '212 hp', '315 km/s', '2.600.000 TL')">
+                <img src="BMWM1000.jpg" class="card-img-top">
+                <h5 class="card-title">BMW M 1000 RR</h5>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 motor-kart">
+            <div class="card" onclick="tanitimAc('Aprilia RSV4 RF', 'ApriliaRSV4RF.jpg', 'Safkan yarış şasisi ve V4 motor sesi.', '999 cc', '201 hp', '300 km/s', '1.250.000 TL')">
+                <img src="ApriliaRSV4RF.jpg" class="card-img-top">
+                <h5 class="card-title">APRILIA RSV4 RF</h5>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 motor-kart">
+            <div class="card" onclick="tanitimAc('Aprilia RSV4 Factory', 'ApriliaRSV4factory1100.jpg', 'Dünyanın en iyi şasili motosikleti.', '1099 cc', '217 hp', '305 km/s', '1.900.000 TL')">
+                <img src="ApriliaRSV4factory1100.jpg" class="card-img-top">
+                <h5 class="card-title">APRILIA RSV4 FACTORY</h5>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="tanitimModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content shadow-lg">
+            <div class="modal-header border-0">
+                <h4 class="modal-title fw-bold" id="mBaslik"></h4>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="row g-3">
+                    <div class="col-md-4 col-6">
+                        <div class="tech-grid-box">
+                            <span class="tech-label"><i class="bi bi-currency-dollar"></i> FİYAT</span>
+                            <span class="tech-val" id="mFiyat"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-6">
+                        <div class="tech-grid-box">
+                            <span class="tech-label"><i class="bi bi-droplet-fill"></i> YAKIT KAPASİTESİ</span>
+                            <span class="tech-val">17 lt</span>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-6">
+                        <div class="tech-grid-box">
+                            <span class="tech-label"><i class="bi bi-fuel-pump-fill"></i> YAKIT TÜKETİMİ</span>
+                            <span class="tech-val">6,0 l/100 km</span>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-6">
+                        <div class="tech-grid-box">
+                            <span class="tech-label"><i class="bi bi-lightning-charge-fill"></i> GÜÇ</span>
+                            <span class="tech-val" id="mHP"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-6">
+                        <div class="tech-grid-box">
+                            <span class="tech-label"><i class="bi bi-gear-wide-connected"></i> TORK</span>
+                            <span class="tech-val">69 Nm</span>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-6">
+                        <div class="tech-grid-box">
+                            <span class="tech-label"><i class="bi bi-speedometer2"></i> TOP SPEED</span>
+                            <span class="tech-val" id="mHiz"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-6">
+                        <div class="tech-grid-box">
+                            <span class="tech-label"><i class="bi bi-box-seam"></i> SİLİNDİR HACMİ</span>
+                            <span class="tech-val" id="mCC"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-6">
+                        <div class="tech-grid-box">
+                            <span class="tech-label"><i class="bi bi-hash"></i> SİLİNDİR SAYISI</span>
+                            <span class="tech-val">4</span>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-6">
+                        <div class="tech-grid-box">
+                            <span class="tech-label"><i class="bi bi-card-heading"></i> EHLİYET TİPİ</span>
+                            <span class="tech-val">A</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="moto-desc">
+                    <strong id="mAltBaslik" class="text-white"></strong>, <span id="mMetin"></span> 
+                    Silindir hacmi <span id="mAltCC" class="fw-bold"></span> olup <span id="mAltHP" class="fw-bold"></span> güç üretiyor. 
+                    Maksimum hızı <span id="mAltHiz" class="fw-bold text-danger"></span>'dir. Ehliyet tipi <strong>A</strong> ile kullanılabilir.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    function aramaYap() {
+        let input = document.getElementById('searchInput').value.toLowerCase();
+        let kartlar = document.getElementsByClassName('motor-kart');
+        for (let i = 0; i < kartlar.length; i++) {
+            let baslik = kartlar[i].getElementsByClassName('card-title')[0].innerText.toLowerCase();
+            kartlar[i].style.display = baslik.includes(input) ? "" : "none";
+        }
+    }
+
+    function tanitimAc(baslik, resim, aciklama, cc, hp, hiz, fiyat) {
+        // Modal Başlık ve Ana Veriler
+        document.getElementById('mBaslik').innerText = baslik;
+        document.getElementById('mFiyat').innerText = fiyat;
+        document.getElementById('mHP').innerText = hp;
+        document.getElementById('mHiz').innerText = hiz;
+        document.getElementById('mCC').innerText = cc;
+
+        // Alt Paragraf Alanı Verileri
+        document.getElementById('mAltBaslik').innerText = baslik;
+        document.getElementById('mMetin').innerText = aciklama;
+        document.getElementById('mAltCC').innerText = cc;
+        document.getElementById('mAltHP').innerText = hp;
+        document.getElementById('mAltHiz').innerText = hiz;
+        
+        let myModal = new bootstrap.Modal(document.getElementById('tanitimModal'));
+        myModal.show();
+    }
+</script>
+</body>
+</html>
